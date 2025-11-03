@@ -20,6 +20,7 @@ class FirebaseConfig {
     'web': '1:241623526441:web:af145909d6302fb64f8038',
     'windows': '1:241623526441:windows:af145909d6302fb64f8038',
     'android': '1:241623526441:android:af145909d6302fb64f8038',
+    'ios': '1:241623526441:ios:af145909d6302fb64f8038',
   };
 
   // Get platform-specific Firebase options
@@ -43,8 +44,18 @@ class FirebaseConfig {
         projectId: "sams8-3-2025",
         storageBucket: "sams8-3-2025.firebasestorage.app",
       );
+    } else if (Platform.isIOS) {
+      // iOS-specific Firebase configuration
+      return const FirebaseOptions(
+        apiKey: "AIzaSyAZk-0O762ba30uaKg4Z8mKVD10cV0okoM",
+        appId: "1:241623526441:ios:af145909d6302fb64f8038",
+        messagingSenderId: "241623526441",
+        projectId: "sams8-3-2025",
+        storageBucket: "sams8-3-2025.firebasestorage.app",
+        iosBundleId: "com.example.untitled",
+      );
     } else {
-      // Default (Android/iOS) Firebase configuration
+      // Default (Android) Firebase configuration
       return const FirebaseOptions(
         apiKey: "AIzaSyAZk-0O762ba30uaKg4Z8mKVD10cV0okoM",
         appId: "1:241623526441:android:af145909d6302fb64f8038",
@@ -57,8 +68,11 @@ class FirebaseConfig {
 
   // Initialize Firebase with proper configuration
   static Future<void> initializeFirebase() async {
-    await Firebase.initializeApp(
-      options: getFirebaseOptions(),
-    );
+    // Check if Firebase is already initialized to prevent duplicate initialization
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: getFirebaseOptions(),
+      );
+    }
   }
 }
